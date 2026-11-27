@@ -74,9 +74,9 @@ export const projects = [
     title: "ESP32 GPS & Compass Handheld Navigator",
     category: "Embedded",
     description:
-      "A handheld navigation device built on an ESP32. Reads a GPS module over serial and a QMC5883P compass over I²C, stores compass calibration in memory, and shows position, satellite and navigation data.",
-    tech: ["ESP32", "Arduino", "GPS", "QMC5883P", "I²C"],
-    code: "",
+      "A handheld navigation device built on an ESP32. Reads a GPS module over serial and a QMC5883P compass over I²C, and guides you to up to 400 saved waypoints on an OLED with distance, turn direction, ETA and arrival time. Waypoints live in flash as CSV and can be managed from a phone through the device's own Wi-Fi web page.",
+    tech: ["ESP32", "Arduino", "GPS", "QMC5883P", "I²C", "OLED", "Wi-Fi"],
+    code: "https://github.com/alaricXshiran/ESP32-GPS-Navigator",
     demo: "",
   },
   {
