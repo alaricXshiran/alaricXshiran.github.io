@@ -41,6 +41,16 @@ export const experience = [
 
 // To add a link to a project, fill in `code` (GitHub repo) and/or `demo` (live site).
 export const projects = [
+  // Flagship project: B2B pharma ordering platform, in active development (pilot next). Code is private.
+  {
+    title: "CustomShopSystem – B2B Pharmaceutical Ordering Platform",
+    category: "Full Stack · In development",
+    description:
+      "An ordering and distribution platform for a Sri Lankan pharmaceutical distributor: an Android app for pharmacies and field agents, a React admin panel, and one Node.js/TypeScript/PostgreSQL backend. Features batch-level expiry tracking with FEFO stock, QR proof of delivery, credit ledgers, returns, profit reports and PDF invoices shared to WhatsApp. Business rules are enforced in the database, with row locking, idempotent orders and payments, and 490+ automated tests. Source code is private; demo available on request.",
+    tech: ["TypeScript", "Node.js", "Express", "PostgreSQL", "React", "Mantine", "React Native", "Expo", "Docker", "Vitest", "Jest"],
+    code: "",
+    demo: "",
+  },
   // Newest project first: full stack .NET app (API + Blazor client), Nov 2026
   {
     title: "Pschool – School Parent & Student Manager",
@@ -71,11 +81,11 @@ export const projects = [
   },
   {
     title: "StitchMonitor IoT System",
-    category: "IoT",
+    category: "IoT · Group lead",
     description:
-      "An IoT system that monitors the efficiency of sewing machine operators in the Sri Lankan garment industry, pairing an ESP32 board and sensors with a PHP web application and SQL database.",
-    tech: ["ESP32", "Sensors", "PHP", "SQL"],
-    code: "",
+      "An IoT system that measures how long sewing machines actually run, to track production efficiency in Sri Lankan garment factories. An ESP32 with an IR pedal sensor and DHT11 reports start/stop events over WiFi to a PHP backend and MySQL database, and a web dashboard shows daily working time and live temperature. University group project that I led.",
+    tech: ["ESP32", "Arduino", "IR sensor", "DHT11", "PHP", "MySQL"],
+    code: "https://github.com/alaricXshiran/StitchMonitor",
     demo: "",
   },
   {
@@ -120,7 +130,7 @@ export const skills = [
   {
     group: "Software Development",
     // Blazor and EF Core added after building Pschool
-    items: ["C#", "ASP.NET Core Web API", "Blazor WebAssembly", "Entity Framework Core", "Java", "JavaScript", "Python", "PHP", "React.js", "Node.js", "Express.js", "HTML/CSS", "REST APIs"],
+    items: ["C#", "ASP.NET Core Web API", "Blazor WebAssembly", "Entity Framework Core", "Java", "JavaScript", "Python", "PHP", "TypeScript", "React.js", "React Native (Expo)", "Node.js", "Express.js", "HTML/CSS", "REST APIs"],
   },
   {
     group: "Databases",
@@ -136,7 +146,7 @@ export const skills = [
   },
   {
     group: "Tools & Automation",
-    items: ["Git/GitHub", "Docker", "Docker Compose", "Swagger", "Microsoft Office", "Excel VBA"],
+    items: ["Git/GitHub", "Docker", "Docker Compose", "Vitest", "Jest", "Swagger", "Microsoft Office", "Excel VBA"],
   },
 ];
 
