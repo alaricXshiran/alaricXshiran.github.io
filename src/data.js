@@ -36,18 +36,7 @@ export const experience = [
     ],
     tech: ["MongoDB", "Express.js", "React", "Node.js"],
   },
-  {
-    role: "IT Technician & Technical Support",
-    company: "Independent work",
-    period: "",
-    points: [
-      "Designed and built a complete custom PC for a client, matching components to performance needs and budget.",
-      "Install and configure Windows and software, and carry out hardware upgrades and component replacements.",
-      "Diagnose boot, power, driver, operating-system and peripheral problems with a systematic approach.",
-      "Automate office work with Excel VBA, including workflows that turn Excel data into formatted Word documents.",
-    ],
-    tech: ["PC building", "Windows", "Hardware diagnostics", "Excel VBA"],
-  },
+  // IT Technician entry removed (Nov 2026) at Alaric's request
 ];
 
 // To add a link to a project, fill in `code` (GitHub repo) and/or `demo` (live site).
