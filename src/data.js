@@ -52,13 +52,23 @@ export const experience = [
 
 // To add a link to a project, fill in `code` (GitHub repo) and/or `demo` (live site).
 export const projects = [
+  // Newest project first: full stack .NET app (API + Blazor client), Nov 2026
+  {
+    title: "Pschool – School Parent & Student Manager",
+    category: "Full Stack · .NET",
+    description:
+      "A parent and student management app for schools, split into an ASP.NET Core Web API and a Blazor WebAssembly frontend. Staff can search, add, edit and delete parents and students with paging, filtering by parent and shared validation rules in both the forms and the API. Runs with one docker compose command, including PostgreSQL and sample data.",
+    tech: ["C#", ".NET 10", "ASP.NET Core", "Blazor WebAssembly", "EF Core", "PostgreSQL", "Docker"],
+    code: "https://github.com/alaricXshiran/Pschool",
+    demo: "",
+  },
   {
     title: "BankApi – Banking REST API",
     category: "Backend",
     description:
       "A RESTful Web API for managing bank accounts with full CRUD operations on a LiteDB database. Uses DTOs to keep the API layer separate from the data model, with input validation, pagination, Swagger documentation and a Docker container.",
     tech: ["C#", "ASP.NET Core", "LiteDB", "Swagger", "Docker"],
-    code: "",
+    code: "https://github.com/alaricXshiran/BankApi",
     demo: "",
   },
   {
@@ -120,11 +130,12 @@ export const projects = [
 export const skills = [
   {
     group: "Software Development",
-    items: ["C#", "ASP.NET Core Web API", "Java", "JavaScript", "Python", "PHP", "React.js", "Node.js", "Express.js", "HTML/CSS", "REST APIs"],
+    // Blazor and EF Core added after building Pschool
+    items: ["C#", "ASP.NET Core Web API", "Blazor WebAssembly", "Entity Framework Core", "Java", "JavaScript", "Python", "PHP", "React.js", "Node.js", "Express.js", "HTML/CSS", "REST APIs"],
   },
   {
     group: "Databases",
-    items: ["SQL", "LiteDB", "MongoDB", "Firebase", "Prisma ORM", "Database design", "Schema migrations"],
+    items: ["SQL", "PostgreSQL", "LiteDB", "MongoDB", "Firebase", "Prisma ORM", "Database design", "Schema migrations"],
   },
   {
     group: "Embedded & IoT",
@@ -136,7 +147,7 @@ export const skills = [
   },
   {
     group: "Tools & Automation",
-    items: ["Git/GitHub", "Docker", "Swagger", "Microsoft Office", "Excel VBA"],
+    items: ["Git/GitHub", "Docker", "Docker Compose", "Swagger", "Microsoft Office", "Excel VBA"],
   },
 ];
 
