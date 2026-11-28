@@ -6,6 +6,9 @@ export const profile = {
   roles: ["Software Engineer", "Full Stack Developer"],
   location: "Colombo, Sri Lanka",
   email: "alaric.shiran.private@gmail.com",
+  // WhatsApp number in international format, digits only (used for wa.me links)
+  whatsapp: "94769071716",
+  whatsappDisplay: "+94 76 907 1716",
   github: "https://github.com/alaricXshiran",
   linkedin: "https://www.linkedin.com/in/alaric-shiran-908a10248",
   // Short line shown under the big name in the hero

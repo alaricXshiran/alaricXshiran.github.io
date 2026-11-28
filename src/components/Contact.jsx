@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { EnvelopeFill, Linkedin, Github, GeoAltFill } from "react-bootstrap-icons";
+import { EnvelopeFill, Whatsapp, Linkedin, Github, GeoAltFill } from "react-bootstrap-icons";
 import { profile } from "../data";
 
 export const Contact = () => {
@@ -19,6 +19,8 @@ export const Contact = () => {
   // Contact tiles from the original design
   const items = [
     { icon: <EnvelopeFill />, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+    // Opens a WhatsApp chat with Alaric
+    { icon: <Whatsapp />, label: "WhatsApp", value: profile.whatsappDisplay, href: `https://wa.me/${profile.whatsapp}` },
     { icon: <Linkedin />, label: "LinkedIn", value: "alaric-shiran", href: profile.linkedin },
     { icon: <Github />, label: "GitHub", value: "alaricXshiran", href: profile.github },
     { icon: <GeoAltFill />, label: "Location", value: profile.location },
@@ -35,7 +37,7 @@ export const Contact = () => {
           something
         </h2>
         <p className="section-lead">
-          I&apos;m open to software engineering roles. The quickest way to reach me is by email.
+          I&apos;m open to software engineering roles. The quickest way to reach me is by email or WhatsApp.
         </p>
 
         <div className="contact-grid">

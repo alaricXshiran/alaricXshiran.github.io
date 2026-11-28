@@ -1,4 +1,4 @@
-import { Linkedin, Github, EnvelopeFill } from "react-bootstrap-icons";
+import { Linkedin, Github, EnvelopeFill, Whatsapp } from "react-bootstrap-icons";
 import { profile } from "../data";
 
 // Footer: name and year on the left, round icon links on the right
@@ -16,6 +16,10 @@ export const Footer = () => (
       </a>
       <a href={`mailto:${profile.email}`} aria-label="Email">
         <EnvelopeFill />
+      </a>
+      {/* WhatsApp chat link */}
+      <a href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+        <Whatsapp />
       </a>
     </div>
   </footer>
