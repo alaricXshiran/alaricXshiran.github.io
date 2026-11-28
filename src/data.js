@@ -107,14 +107,15 @@ export const projects = [
     code: "",
     demo: "",
   },
+  // Alagist – formerly listed as "Confidential Client Project"; made public Nov 2026
   {
-    title: "Confidential Client Project",
-    category: "Full Stack · NDA",
+    title: "Alagist – Beauty & Wellness Booking Platform",
+    category: "Full Stack · Zucus.in",
     description:
-      "Frontend features in React with server state handled by React Query, backend APIs in Node.js with Prisma for the database, and Docker for containerisation. Details are under NDA.",
+      "A booking platform for beauty and wellness services in India, where customers find and book salons, spas, studios, freelance artists and salon-at-home services near them. I worked on it as a software engineer at Zucus.in as part of the team, building React components with React Query for server state, writing backend logic in Node.js with Prisma, and running database migrations.",
     tech: ["React", "React Query", "Node.js", "Prisma", "Docker"],
     code: "",
-    demo: "",
+    demo: "", // no public link to the live site, at Alaric's request
   },
   {
     title: "Movie Ticket Booking System",
