@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import "./App.css";
 import { initReveal } from "./reveal";
+import { Intro } from "./components/Intro";
 import { ScrollProgress } from "./components/ScrollProgress";
 import { NavBar } from "./components/NavBar";
 import { Banner } from "./components/Banner";
@@ -18,6 +19,8 @@ function App() {
 
   return (
     <div className="App">
+      {/* First-visit intro: name reveal + loading line */}
+      <Intro />
       <ScrollProgress />
       <NavBar />
       <main>

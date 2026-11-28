@@ -1136,3 +1136,99 @@ a.contact-item:hover {
     padding-top: 88px;
   }
 }
+
+/* ---------- Intro screen (first visit only, see components/Intro.jsx) ---------- */
+/* Page can't scroll while the intro covers it */
+.intro-lock,
+.intro-lock body {
+  overflow: hidden;
+}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  cursor: pointer;
+  transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1);
+}
+/* Lift the whole screen up and away to reveal the site */
+.intro-out {
+  transform: translateY(-100%);
+}
+.intro-inner {
+  text-align: center;
+  padding: 0 24px;
+}
+.intro-name {
+  font-family: "Centra", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 9vw, 6.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--text);
+}
+.intro-word {
+  display: inline-block;
+  white-space: nowrap;
+  margin: 0 0.18em;
+  overflow: hidden; /* letters rise from below this edge */
+  padding-bottom: 0.08em;
+}
+/* Each letter slides up and fades in, one after another */
+.intro-char {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  animation: intro-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i) * 45ms + 100ms);
+}
+@keyframes intro-rise {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.intro-role {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: intro-fade 0.6s ease 0.75s forwards;
+}
+@keyframes intro-fade {
+  to {
+    opacity: 1;
+  }
+}
+/* Loading line in the site's red-to-blue gradient */
+.intro-bar {
+  width: min(260px, 60vw);
+  height: 2px;
+  margin: 28px auto 0;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.intro-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gradient); /* width is set from Intro.jsx */
+}
+.intro-skip {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  animation: intro-fade 0.6s ease 1s forwards;
+}
