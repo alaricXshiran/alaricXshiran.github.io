@@ -7,7 +7,7 @@ export function getInitialTheme() {
   } catch {
     // Storage can be blocked; fall back to the default
   }
-  return "dark";
+  return "dark"; // dark is the default look
 }
 
 export function applyTheme(theme) {

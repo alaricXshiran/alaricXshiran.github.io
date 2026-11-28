@@ -1,148 +1,94 @@
 import { useEffect, useState } from "react";
-import { Navbar, Container, Nav } from "react-bootstrap";
-import {
-  Linkedin,
-  Github,
-  EnvelopeFill,
-  Download,
-  SunFill,
-  MoonStarsFill,
-} from "react-bootstrap-icons";
+import { Linkedin, Github, EnvelopeFill, Download, SunFill, MoonStarsFill } from "react-bootstrap-icons";
 import logo from "../assets/img/logo.svg";
-// CV lives in public/, so this URL never changes (the QR code on the CV points here)
-const resumeFile = "/Alaric_Shiran_CV.pdf";
 import { profile } from "../data";
 import { getInitialTheme, applyTheme } from "../theme";
 
+// CV lives in public/, so this URL never changes (the QR code on the CV points here)
+const resumeFile = "/Alaric_Shiran_CV.pdf";
+
+// Menu links, in page order. Each id matches a section's id.
 const links = [
-  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "about", label: "About" },
+  { id: "stack", label: "Stack" },
+  { id: "connect", label: "Contact" },
 ];
 
 export const NavBar = () => {
-  const [activeLink, setActiveLink] = useState("home");
-  const [scrolled, setScrolled] = useState(false);
-  const [expanded, setExpanded] = useState(false);
   const [theme, setTheme] = useState(getInitialTheme);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
+  // Save and apply the theme whenever it changes
   useEffect(() => {
     applyTheme(theme);
   }, [theme]);
 
+  // Give the bar a background once the page has scrolled a little
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 50);
-
-      // Highlight the link for the section currently on screen
-      let current = "home";
-      for (const { id } of links) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 120) current = id;
-      }
-      setActiveLink(current);
-    };
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
-
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const goToContact = () => {
-    setExpanded(false);
-    document.getElementById("connect")?.scrollIntoView({ behavior: "smooth" });
-  };
+  // Close the mobile menu after a link is tapped
+  const close = () => setOpen(false);
 
   return (
-    <Navbar
-      expand="lg"
-      expanded={expanded}
-      onToggle={setExpanded}
-      className={scrolled || expanded ? "scrolled" : ""}
-    >
-      <Container>
-        <Navbar.Brand href="#home">
-          <img src={logo} alt="" width="40" height="40" />
-          <span className="brand-name">{profile.name}</span>
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav">
-          <span className="navbar-toggler-icon"></span>
-        </Navbar.Toggle>
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ms-auto">
+    <header className={`nav${scrolled || open ? " nav-solid" : ""}${open ? " nav-open" : ""}`}>
+      <div className="nav-inner">
+        <a className="nav-brand" href="#top" onClick={close}>
+          <img src={logo} alt="" width="34" height="34" />
+          <span>{profile.name}</span>
+        </a>
+
+        <button
+          type="button"
+          className="nav-burger mono"
+          aria-expanded={open}
+          aria-controls="nav-menu"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+
+        <div id="nav-menu" className="nav-menu">
+          <nav className="nav-links mono">
             {links.map(({ id, label }) => (
-              <Nav.Link
-                key={id}
-                href={`#${id}`}
-                className={
-                  activeLink === id ? "active navbar-link" : "navbar-link"
-                }
-                onClick={() => {
-                  setActiveLink(id);
-                  setExpanded(false);
-                }}
-              >
+              <a key={id} href={`#${id}`} onClick={close}>
                 {label}
-              </Nav.Link>
+              </a>
             ))}
-          </Nav>
-          <span className="navbar-text">
-            <div className="social-icon">
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-              >
-                <Linkedin />
-              </a>
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                title="GitHub"
-              >
-                <Github />
-              </a>
-              <a
-                href={`mailto:${profile.email}`}
-                aria-label="Email"
-                title="Email"
-              >
-                <EnvelopeFill />
-              </a>
-              <a
-                href={resumeFile}
-                download="Alaric_Shiran_CV.pdf"
-                aria-label="Download CV"
-                title="Download CV"
-              >
-                <Download />
-              </a>
-              <button
-                type="button"
-                className="theme-toggle"
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                aria-label={
-                  theme === "dark"
-                    ? "Switch to light mode"
-                    : "Switch to dark mode"
-                }
-                title={theme === "dark" ? "Light mode" : "Dark mode"}
-              >
-                {theme === "dark" ? <SunFill /> : <MoonStarsFill />}
-              </button>
-            </div>
-            <button className="vvd" onClick={goToContact}>
-              <span>Let&apos;s Connect</span>
+          </nav>
+
+          {/* Round icon buttons from the original design */}
+          <div className="icon-row">
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
+              <Linkedin />
+            </a>
+            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+              <Github />
+            </a>
+            <a href={`mailto:${profile.email}`} aria-label="Email" title="Email">
+              <EnvelopeFill />
+            </a>
+            <a href={resumeFile} download="Alaric_Shiran_CV.pdf" aria-label="Download CV" title="Download CV">
+              <Download />
+            </a>
+            <button
+              type="button"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Light mode" : "Dark mode"}
+            >
+              {theme === "dark" ? <SunFill /> : <MoonStarsFill />}
             </button>
-          </span>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+          </div>
+        </div>
+      </div>
+    </header>
   );
 };

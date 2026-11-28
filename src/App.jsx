@@ -4,10 +4,11 @@ import { initReveal } from "./reveal";
 import { ScrollProgress } from "./components/ScrollProgress";
 import { NavBar } from "./components/NavBar";
 import { Banner } from "./components/Banner";
+import { About } from "./components/About";
 import { Experience } from "./components/Experience";
-import { Projects } from "./components/Projects";
+import { Achievements } from "./components/Achievements";
 import { Skills } from "./components/Skills";
-import { Other } from "./components/Other";
+import { Projects } from "./components/Projects";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 
@@ -19,12 +20,16 @@ function App() {
     <div className="App">
       <ScrollProgress />
       <NavBar />
-      <Banner />
-      <Experience />
-      <Projects />
-      <Skills />
-      <Other />
-      <Contact />
+      <main>
+        <Banner />
+        <About />
+        <Experience />
+        {/* Hidden automatically until certificates are added in data.js */}
+        <Achievements />
+        <Projects />
+        <Skills />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );

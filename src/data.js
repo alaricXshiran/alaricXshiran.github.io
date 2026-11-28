@@ -3,11 +3,21 @@
 
 export const profile = {
   name: "Alaric Shiran",
-  roles: ["Software Engineer", "IT Technician", "Technical Support"],
+  roles: ["Software Engineer", "Full Stack Developer"],
   location: "Colombo, Sri Lanka",
   email: "alaric.shiran.private@gmail.com",
   github: "https://github.com/alaricXshiran",
   linkedin: "https://www.linkedin.com/in/alaric-shiran-908a10248",
+  // Short line shown under the big name in the hero
+  tagline: ["Full-stack", ".NET", "Colombo, LK"],
+  // City and IANA time zone for the live clock in the hero
+  clockCity: "Colombo",
+  timeZone: "Asia/Colombo",
+  // Shows the blue "Available for work" badge in the hero when true
+  available: true,
+  // Intro paragraph for the About section
+  about:
+    "I'm a Software Engineering graduate from the University of Plymouth focused on building reliable software. I've shipped full stack web applications with React, Node.js and Prisma, built REST APIs and Blazor apps in .NET, built embedded devices on the ESP32, and I enjoy tracking down tricky bugs until they're fixed.",
 };
 
 export const experience = [
@@ -140,10 +150,7 @@ export const skills = [
     group: "Embedded & IoT",
     items: ["ESP32", "GPS/GNSS", "I²C", "OLED displays", "Sensors", "Serial communication", "Hardware/software integration"],
   },
-  {
-    group: "IT Support & Hardware",
-    items: ["PC assembly", "Windows installation", "Hardware troubleshooting", "Software troubleshooting", "System diagnostics"],
-  },
+  // IT Support & Hardware group removed (Nov 2026): portfolio is software-engineer focused
   {
     group: "Tools & Automation",
     items: ["Git/GitHub", "Docker", "Docker Compose", "Vitest", "Jest", "Swagger", "Microsoft Office", "Excel VBA"],
@@ -180,10 +187,12 @@ export const interests = [
 ];
 
 export const strengths = [
-  "Systematic fault diagnosis",
   "Technical problem solving",
   "Quick to learn new technologies",
   "Attention to detail",
-  "User-focused support",
   "Works well alone or in a team",
 ];
+
+// Certificates for the Achievements section. The section stays hidden while this is empty.
+// Each entry: { title, issuer, date, image (imported image or "/certificates/x.jpg"), link (optional) }
+export const certificates = [];
