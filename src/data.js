@@ -10,7 +10,7 @@ export const profile = {
   whatsapp: "94769071716",
   whatsappDisplay: "+94 76 907 1716",
   github: "https://github.com/alaricXshiran",
-  linkedin: "https://www.linkedin.com/in/alaric-shiran-908a10248",
+  linkedin: "https://www.linkedin.com/in/alaric-shiran",
   // Short line shown under the big name in the hero
   tagline: ["Full-stack", ".NET", "Colombo, LK"],
   // City and IANA time zone for the live clock in the hero
