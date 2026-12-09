@@ -3,8 +3,9 @@ import { profile } from "../data";
 
 // How long the name animation needs before the intro may lift (ms)
 const MIN_SHOW = 1500;
-// Never hold visitors longer than this, even on a very slow connection (ms)
-const MAX_WAIT = 4000;
+// Never hold visitors longer than this, even on a very slow connection (ms).
+// Kept short (was 4000) so recruiters see the site quickly.
+const MAX_WAIT = 2500;
 // Matches the lift-away transition in App.css (ms)
 const EXIT_TIME = 750;
 
