@@ -20,7 +20,7 @@ export const profile = {
   available: true,
   // Intro paragraph for the About section
   about:
-    "I'm a Software Engineering graduate from the University of Plymouth focused on building reliable software. I've shipped full stack web applications with React, Node.js and Prisma, built REST APIs and Blazor apps in .NET, built embedded devices on the ESP32, and I enjoy tracking down tricky bugs until they're fixed.",
+    "I'm a software engineer from Sri Lanka with a BSc (Hons) from the University of Plymouth. I build full stack web apps with React and Node.js, APIs in .NET, and devices on the ESP32.",
 };
 
 export const experience = [
