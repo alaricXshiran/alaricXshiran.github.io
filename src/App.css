@@ -1232,3 +1232,77 @@ a.contact-item:hover {
   opacity: 0;
   animation: intro-fade 0.6s ease 1s forwards;
 }
+
+/* ---------- Responsive polish (any screen size) ---------- */
+
+/* Contact labels were 11px; 12px matches the other small labels and reads better on phones */
+.contact-text small {
+  font-size: 12px;
+}
+
+/* Touch screens: give every tappable thing at least a 44px target (Apple/Google guideline) */
+@media (pointer: coarse) {
+  .nav-burger {
+    min-height: 44px;
+    padding: 0 12px;
+    margin-right: -12px; /* keeps the text lined up with the page edge */
+  }
+  .link-btn,
+  .project-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .hero-down {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Dropdown menu links on tablets and phones: bigger rows that are easier to tap */
+@media (max-width: 900px) {
+  .nav-links a {
+    display: inline-block;
+    padding: 8px 0;
+  }
+}
+
+/* Small phones: the contact heading ("SOMETHING") was wider than its box at 320px */
+@media (max-width: 640px) {
+  .contact-box {
+    padding: 28px 22px;
+  }
+  .contact-title {
+    font-size: clamp(30px, 11vw, 56px);
+    overflow-wrap: anywhere; /* last-resort safety so a long word can never spill out */
+  }
+}
+
+/* Phones turned sideways (short, wide screens): the giant name took 1.5 screens,
+   so size it by the screen height instead */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding-top: 84px;
+    padding-bottom: 16px;
+  }
+  .hero-name {
+    font-size: clamp(44px, 17vh, 110px);
+  }
+  .tagline {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .hero-buttons {
+    padding: 18px 0;
+  }
+  .hero-strip {
+    padding-top: 14px;
+  }
+  .section {
+    padding-top: 72px;
+  }
+}
