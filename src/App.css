@@ -384,10 +384,12 @@ ul {
   max-width: calc(1440px - 2 * clamp(20px, 5vw, 80px));
 }
 .tagline {
-  align-self: center;
+  /* Line up with the name below: on screens wider than 1440px the content column is
+     centred, so push the tag in by the same gap (0 on smaller screens) */
+  align-self: flex-start;
+  margin-left: max(0px, calc((100% - (1440px - 2 * clamp(20px, 5vw, 80px))) / 2));
   width: auto;
   max-width: none;
-  margin-right: auto;
   font-weight: 700;
   letter-spacing: 0.8px;
   padding: 8px 12px;
