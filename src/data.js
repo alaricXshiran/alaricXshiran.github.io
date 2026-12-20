@@ -64,6 +64,17 @@ export const projects = [
     code: "",
     demo: "",
   },
+  // Snakes & Ladders Party: online multiplayer game, Dec 2026. Code is private.
+  {
+    title: "Snakes & Ladders Party – Multiplayer Game",
+    category: "Mobile & Web · Multiplayer",
+    description:
+      "A real-time multiplayer game for Android and the browser from one React Native and Expo codebase. A Node.js and Socket.IO server runs every online game and rolls crypto-secure dice, so players can't cheat. Includes Google or guest sign-in with Firebase, friends and link invites, random matches of 2 to 5 and private rooms of up to 10, quick chat, a leaderboard, push notifications, English, Sinhala and Tamil, and 530+ Jest tests. Built with Claude Code; source code is private.",
+    tech: ["React Native", "Expo", "Node.js", "Socket.IO", "Firebase Auth", "Firestore", "Zod", "Sentry", "Render", "Jest", "Claude Code"],
+    code: "",
+    demo: "https://snakes-ladders-web.onrender.com/",
+    // TODO: add the Google Play link here (or as a second link) once the app is published
+  },
   // Newest project first: full stack .NET app (API + Blazor client), Nov 2026
   {
     title: "Pschool – School Parent & Student Manager",
@@ -144,20 +155,25 @@ export const skills = [
   {
     group: "Software Development",
     // Blazor and EF Core added after building Pschool
-    items: ["C#", "ASP.NET Core Web API", "Blazor WebAssembly", "Entity Framework Core", "Java", "JavaScript", "Python", "PHP", "TypeScript", "React.js", "React Native (Expo)", "Node.js", "Express.js", "HTML/CSS", "REST APIs"],
+    items: ["C#", "ASP.NET Core Web API", "Blazor WebAssembly", "Entity Framework Core", "Java", "JavaScript", "Python", "PHP", "TypeScript", "React.js", "React Native (Expo)", "Node.js", "Express.js", "Socket.IO", "Zod", "HTML/CSS", "REST APIs", "i18n (localization)"],
   },
   {
     group: "Databases",
-    items: ["SQL", "PostgreSQL", "LiteDB", "MongoDB", "Firebase", "Prisma ORM", "Database design", "Schema migrations"],
+    items: ["SQL", "PostgreSQL", "LiteDB", "MongoDB", "Firebase (Auth, Firestore)", "Firestore security rules", "Prisma ORM", "Database design", "Schema migrations"],
   },
   {
     group: "Embedded & IoT",
     items: ["ESP32", "GPS/GNSS", "I²C", "OLED displays", "Sensors", "Serial communication", "Hardware/software integration"],
   },
   // IT Support & Hardware group removed (Nov 2026): portfolio is software-engineer focused
+  // Cloud & deployment group added Dec 2026 after shipping Snakes & Ladders Party
+  {
+    group: "Cloud, Deployment & Mobile",
+    items: ["Render", "Google Cloud IAM", "Firebase Cloud Messaging", "Expo EAS Build", "Google Play Console", "Android App Links", "AdMob (GDPR consent)"],
+  },
   {
     group: "Tools & Automation",
-    items: ["Git/GitHub", "Docker", "Docker Compose", "Vitest", "Jest", "Swagger", "Microsoft Office", "Excel VBA"],
+    items: ["Git/GitHub", "Docker", "Docker Compose", "Vitest", "Jest", "Swagger", "Sentry", "Claude Code (AI-assisted development)", "Microsoft Office", "Excel VBA"],
   },
 ];
 
