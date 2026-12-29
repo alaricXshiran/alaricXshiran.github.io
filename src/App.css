@@ -722,22 +722,112 @@ ul {
   justify-content: center;
 }
 
-/* ---------- Work: vertical spinning list + detail panel ---------- */
-.work {
+/* ---------- Work: project list, details and the drawn diagram ---------- */
+.work-index {
   display: grid;
-  grid-template-columns: minmax(280px, 1fr) 1.5fr;
-  gap: 40px;
-  height: 675px; /* fixed, so switching projects never shifts the page */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 32px;
+  margin-bottom: 40px;
 }
-.wheel-wrap {
+.work-group h3 {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  padding-bottom: 8px;
+}
+.work-pick {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  text-align: left;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--body);
+  border-top: 1px solid var(--border);
+  position: relative;
+  transition: color 0.2s ease;
+}
+/* Gradient line that draws itself above the chosen project */
+.work-pick::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto 0;
+  height: 2px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-pick:hover,
+.work-pick[aria-current] {
+  color: var(--text);
+}
+.work-pick[aria-current] {
+  font-weight: 700;
+}
+.work-pick[aria-current]::before {
+  transform: scaleX(1);
+}
+.work-pick:focus-visible,
+.work-step:focus-visible,
+.bp-tool:focus-visible,
+.project-links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.work-stage {
+  display: grid;
+  grid-template-columns: minmax(300px, 5fr) 9fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+  scroll-margin-top: 96px;
+}
+/* The text stays in view while a taller diagram scrolls past */
+.work-info {
+  position: sticky;
+  top: 104px;
+}
+.work-info h3 {
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.work-sub {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
+  margin-top: 8px;
+}
+.work-kind {
+  color: var(--accent);
+  font-size: 15px;
+  margin-top: 6px;
+}
+.work-text {
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 20px 0;
+}
+.work-info .chip {
+  font-size: 13px;
+  padding: 4px 10px;
+}
+.work-steps {
   display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 10px;
+  margin-top: 24px;
 }
-.wheel-arrow {
-  width: 40px;
-  height: 40px;
+.work-step {
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
@@ -746,128 +836,267 @@ ul {
   border: 1px solid var(--border-strong);
   transition: background 0.3s ease, color 0.3s ease;
 }
-.wheel-arrow:hover {
+.work-step:hover {
   background: var(--text);
   color: var(--bg);
 }
-/* The wheel: cards stack on top of each other and CSS moves them by their offset */
-.wheel {
+.work-count {
+  color: var(--muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  margin-left: 6px;
+}
+
+/* ---------- Blueprint: "How it works", drawn from src/charts.js ---------- */
+.bp {
+  --bp-blue: #6fb1f5;
+  --bp-teal: #4fcfa8;
+  --bp-purple: #a9a2ff;
+  --bp-gray: #b9b9c2;
+  --bp-green: #9bd063;
+  --bp-coral: #ff9670;
+  --bp-amber: #f2b750;
+  --bp-surface: #17171a;
+  --bp-dot: rgba(255, 255, 255, 0.09);
   position: relative;
-  width: 100%;
-  flex: 1;
-  min-height: 0;
-  perspective: 1000px;
-  outline: none;
-  touch-action: pan-x; /* vertical swipes spin the wheel instead of scrolling the page */
-  /* Fade the top and bottom edges */
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-}
-.wheel:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 32px);
+  border: 1px solid var(--border);
   border-radius: 18px;
+  background: radial-gradient(var(--bp-dot) 1px, transparent 1.4px) 0 0 / 20px 20px, var(--bp-surface);
 }
-.wheel-card {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 128px;
-  margin-top: -64px;
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-  text-align: left;
-  /* Position, tilt and fade are set every frame by Projects.jsx */
-  will-change: transform, opacity;
-  transition: border-color 0.3s ease;
+:root[data-theme="light"] .bp {
+  --bp-blue: #185fa5;
+  --bp-teal: #0c6650;
+  --bp-purple: #534ab7;
+  --bp-gray: #55555f;
+  --bp-green: #3b6d11;
+  --bp-coral: #993c1d;
+  --bp-amber: #7d4a0a;
+  --bp-surface: #ffffff;
+  --bp-dot: rgba(20, 20, 60, 0.13);
 }
-.wheel-card.active {
-  border-color: transparent;
-  /* Gradient border on the active card */
-  background:
-    linear-gradient(var(--bg), var(--bg)) padding-box,
-    var(--gradient) border-box;
-  border: 1px solid transparent;
-}
-.wheel-card:not(.active):hover {
-  border-color: var(--border-strong);
-}
-.wheel-top {
+.bp-head {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 16px;
 }
-.wheel-title {
-  font-size: 19px;
+.bp-head h4 {
+  font-size: 21px;
   font-weight: 700;
   line-height: 1.25;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
-/* Detail panel on the right */
-.work-detail {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-}
-/* Inner part scrolls if a description is very long, and slides in on change */
-.work-detail-inner {
-  flex: 1;
-  overflow-y: auto;
-  padding: clamp(28px, 3.5vw, 44px);
-  display: flex;
-  flex-direction: column;
-  animation: slideFromRight 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.work-detail h3 {
-  font-size: clamp(26px, 3vw, 40px);
-  font-weight: 700;
-  line-height: 1.1;
-  margin: 8px 0 20px;
-}
-.work-detail p {
+.bp-head p {
   color: var(--body);
-  font-size: 17px;
-  line-height: 1.65;
-  margin-bottom: 24px;
-  flex-grow: 1;
+  font-size: 15px;
+  margin-top: 2px;
 }
-/* Thin gradient bar showing time until the next auto-spin */
-.work-timer {
+.bp-tools {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.bp-tool {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bp-surface);
+  transition: border-color 0.2s ease;
+}
+.bp-tool:hover {
+  border-color: var(--border-strong);
+}
+.bp-section {
+  margin-top: 24px;
+}
+.bp-section h5 {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.bp-row,
+.bp-flow {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 16px;
+}
+.bp-node {
+  --tone: var(--bp-gray);
+  position: relative;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--tone) 50%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tone) 11%, var(--bp-surface));
+  font-size: 14px;
+  line-height: 1.42;
+  color: var(--body);
+}
+.bp-node strong {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 4px;
+  color: var(--tone);
+}
+.bp-node span {
+  display: block;
+}
+.bp-blue { --tone: var(--bp-blue); }
+.bp-teal { --tone: var(--bp-teal); }
+.bp-purple { --tone: var(--bp-purple); }
+.bp-gray { --tone: var(--bp-gray); }
+.bp-green { --tone: var(--bp-green); }
+.bp-coral { --tone: var(--bp-coral); }
+.bp-amber { --tone: var(--bp-amber); }
+
+/* Lines from each box down to the shared one */
+.bp-links {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 16px;
+  justify-items: center;
+  color: var(--muted);
+}
+.bp-hub {
+  text-align: center;
+}
+
+/* Steps in order, joined by a line that fills as they play */
+.bp-flow {
+  list-style: none;
+  gap: 28px;
+}
+.bp-flow .bp-node {
+  transition: opacity 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+.bp-flow .bp-node:not(:last-child)::after {
+  content: "";
   position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 3px;
-  width: 100%;
+  top: 50%;
+  left: calc(100% + 1px);
+  width: 28px;
+  height: 2px;
   background: var(--gradient);
   transform-origin: left;
-  animation: timer linear forwards;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
-@keyframes slideFromRight {
+.bp-flow .is-waiting {
+  opacity: 0.35;
+}
+.bp-flow .is-waiting::after,
+.bp-flow .is-now::after {
+  transform: scale(0);
+}
+.bp-flow .is-now {
+  border-color: var(--tone);
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--tone) 28%, transparent);
+}
+.bp-note {
+  color: var(--body);
+  font-size: 14px;
+  margin-top: 12px;
+  max-width: 70ch;
+}
+/* A changed project wipes in from the left, like a drawing being unrolled */
+.work-info,
+.bp-body {
+  animation: unroll 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes unroll {
   from {
-    opacity: 0;
-    transform: translateX(24px);
+    opacity: 0.2;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
-@keyframes timer {
-  from {
-    transform: scaleX(0);
+
+@media (max-width: 1100px) {
+  .work-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-info {
+    position: static;
+  }
+  .work-text {
+    max-width: 70ch;
   }
 }
+/* Tablets and phones: the list becomes one row you swipe */
 @media (max-width: 900px) {
-  .work {
-    grid-template-columns: 1fr;
-    height: auto;
+  .work-index {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 calc(-1 * clamp(20px, 5vw, 80px)) 28px;
+    padding: 4px clamp(20px, 5vw, 80px);
   }
-  .wheel {
-    flex: none;
-    height: 340px;
+  .work-index::-webkit-scrollbar {
+    display: none;
+  }
+  .work-group,
+  .work-group ul {
+    display: contents;
+  }
+  .work-group h3 {
+    display: none;
+  }
+  .work-pick {
+    width: auto;
+    white-space: nowrap;
+    font-size: 16px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+  .work-pick::before {
+    display: none;
+  }
+  .work-pick[aria-current] {
+    color: var(--bg);
+    background: var(--text);
+    border-color: var(--text);
+  }
+}
+@media (max-width: 640px) {
+  .bp-row,
+  .bp-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .bp-flow {
+    gap: 22px;
+  }
+  .bp-flow .bp-node:not(:last-child)::after {
+    top: calc(100% + 1px);
+    left: 50%;
+    width: 2px;
+    height: 22px;
+    background: linear-gradient(#ff3c3c, #4646ff);
+    transform-origin: top;
+  }
+  /* Boxes are stacked, so one line to the shared box is enough */
+  .bp-links {
+    grid-template-columns: 1fr;
+  }
+  .bp-links svg:not(:first-child) {
+    display: none;
+  }
+  .bp-tool span {
+    display: none;
   }
 }
 

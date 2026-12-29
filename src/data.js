@@ -54,11 +54,16 @@ export const experience = [
 
 // To add a link to a project, fill in `code` (GitHub repo) and/or `demo` (live site).
 // `chart` is the "How it works" picture, saved in public/charts.
+// The page draws the same diagram from src/charts.js, using the picture's file name as the key.
+// `group` decides which column of the project list it appears in (see projectGroups).
+export const projectGroups = ["Full stack", "Apps & games", "Web & APIs", "Devices"];
+
 export const projects = [
   // Flagship project: B2B pharma ordering platform, in active development (pilot next). Code is private.
   {
     title: "CustomShopSystem – B2B Pharmaceutical Ordering Platform",
     category: "Full Stack · In development",
+    group: "Full stack",
     description:
       "An ordering and distribution platform for a Sri Lankan pharmaceutical distributor: an Android app for pharmacies and field agents, a React admin panel, and one Node.js/TypeScript/PostgreSQL backend. Features batch-level expiry tracking with FEFO stock, QR proof of delivery, credit ledgers, returns, profit reports and PDF invoices shared to WhatsApp. Business rules are enforced in the database, with row locking, idempotent orders and payments, and 490+ automated tests. Built with AI assistance (Claude Code). Source code is private; demo available on request.",
     tech: ["TypeScript", "Node.js", "Express", "PostgreSQL", "React", "Mantine", "React Native", "Expo", "Docker", "Vitest", "Jest"],
@@ -70,6 +75,7 @@ export const projects = [
   {
     title: "Snakes & Ladders Party – Multiplayer Game",
     category: "Mobile & Web · Multiplayer",
+    group: "Apps & games",
     description:
       "A real-time multiplayer game for Android and the browser from one React Native and Expo codebase. A game server written in Rust, and first built in Node.js, runs every online game over Socket.IO and rolls crypto-secure dice, so players can't cheat. Includes Google or guest sign-in with Firebase, friends and link invites, random matches of 2 to 5 and private rooms of up to 10, quick chat, a leaderboard, push notifications, English, Sinhala and Tamil, and 530+ Jest tests. Built with Claude Code; source code is private.",
     tech: ["React Native", "Expo", "Rust", "Node.js", "Socket.IO", "Firebase Auth", "Firestore", "Zod", "Sentry", "Render", "Jest", "Claude Code"],
@@ -82,6 +88,7 @@ export const projects = [
   {
     title: "Store App – Offline Shop & Billing Software",
     category: "Desktop · In development",
+    group: "Apps & games",
     description:
       "Shop software for Windows that works without internet: barcode billing, stock, offers, refunds, suppliers, end-of-day cash counts and reports. The owner decides what each clerk may do, and every action goes into a log nobody can edit. Shop data is encrypted, with automatic encrypted backups. Designed for old PCs with 4 GB of memory and shops with 20,000 items, fully usable from the keyboard, in English, Sinhala and Tamil, with 390+ automated tests. An Android version is planned. Built with AI assistance (Claude Code). Source code is private.",
     tech: ["Flutter", "Dart", "SQLite", "Windows", "Encryption", "ESC/POS printing"],
@@ -92,6 +99,7 @@ export const projects = [
   {
     title: "ClinicSupport – Clinic Queue Booking Platform",
     category: "Full Stack · Multi-clinic",
+    group: "Full stack",
     description:
       "Queue-number booking for doctors' dispensaries. Each clinic gets its own booking page, a live waiting-room TV display and a staff dashboard, all served by one codebase and one database. Patients request a number and follow the queue from their phone. Row Level Security keeps every clinic's data apart, doctors use two-step login, and patient details are wiped after 30 days. Includes translations in 10 languages, database tests that try to break the security rules, and nightly encrypted backups. Built with AI assistance (Claude Code). Source code is private.",
     tech: ["React", "Vite", "Supabase", "PostgreSQL", "Row Level Security", "Edge Functions", "Zod", "Leaflet", "Cloudflare", "GitHub Actions"],
@@ -102,6 +110,7 @@ export const projects = [
   {
     title: "ACalculator – Offline Scientific Calculator",
     category: "Mobile & Web · Open source",
+    group: "Apps & games",
     description:
       "A free scientific calculator for students, with no ads, accounts, tracking or internet permission. It has a simple and an advanced mode, exact decimals, fractions, statistics, nCr and nPr, an equation solver for up to three unknowns, and a searchable history. The Android app runs on Android 7 and newer, and a web version covers iPhone, iPad and computers. Both are tested against the same calculations. In English, Sinhala and Tamil. Built with AI assistance (Claude Code).",
     tech: ["Kotlin", "Jetpack Compose", "Material 3", "SQLite", "JavaScript", "PWA", "JUnit", "GitHub Actions"],
@@ -112,6 +121,7 @@ export const projects = [
   {
     title: "Serendib Trails – Sri Lanka Tours Website",
     category: "Web · Demo site",
+    group: "Web & APIs",
     description:
       "A fast static website for a tour company, built as a demo with a made-up brand and sample reviews. Visitors browse tours with prices, routes and day-by-day plans in English or German, switch between four currencies, and use a trip planner that writes a ready-to-send WhatsApp message. One settings file changes the brand, colours, contact details and currency rates, so it can be fitted to a real client quickly. Built with AI assistance (Claude Code).",
     tech: ["Astro", "TypeScript", "CSS", "GitHub Actions", "GitHub Pages"],
@@ -123,6 +133,7 @@ export const projects = [
   {
     title: "Pschool – School Parent & Student Manager",
     category: "Full Stack · .NET",
+    group: "Full stack",
     description:
       "A parent and student management app for schools, split into an ASP.NET Core Web API and a Blazor WebAssembly frontend. Staff can search, add, edit and delete parents and students with paging, filtering by parent and shared validation rules in both the forms and the API. Runs with one docker compose command, including PostgreSQL and sample data. Built with AI assistance (Claude Code).",
     tech: ["C#", ".NET 10", "ASP.NET Core", "Blazor WebAssembly", "EF Core", "PostgreSQL", "Docker"],
@@ -133,6 +144,7 @@ export const projects = [
   {
     title: "BankApi – Banking REST API",
     category: "Backend",
+    group: "Web & APIs",
     description:
       "A REST API for bank staff to open and manage accounts, make deposits and withdrawals, and view transaction history. Built on ASP.NET Core with Entity Framework Core and SQLite, with JWT login, rate limiting, input validation, search and pagination, Swagger documentation, xUnit tests and a Docker container.",
     tech: ["C#", "ASP.NET Core", "EF Core", "SQLite", "JWT", "xUnit", "Swagger", "Docker"],
@@ -143,6 +155,7 @@ export const projects = [
   {
     title: "ESP32 GPS & Compass Handheld Navigator",
     category: "Embedded",
+    group: "Devices",
     description:
       "A handheld navigation device built on an ESP32. Reads a GPS module over serial and a QMC5883P compass over I²C, and guides you to up to 400 saved waypoints on an OLED with distance, turn direction, ETA and arrival time. Waypoints live in flash as CSV and can be managed from a phone through the device's own Wi-Fi web page.",
     tech: ["ESP32", "Arduino", "GPS", "QMC5883P", "I²C", "OLED", "Wi-Fi"],
@@ -153,6 +166,7 @@ export const projects = [
   {
     title: "StitchMonitor IoT System",
     category: "IoT · Group lead",
+    group: "Devices",
     description:
       "An IoT system that measures how long sewing machines actually run, to track production efficiency in Sri Lankan garment factories. An ESP32 with an IR pedal sensor and DHT11 reports start/stop events over WiFi to a PHP backend and MySQL database, and a web dashboard shows daily working time and live temperature. University group project that I led.",
     tech: ["ESP32", "Arduino", "IR sensor", "DHT11", "PHP", "MySQL"],
@@ -163,6 +177,7 @@ export const projects = [
   {
     title: "LegalAI",
     category: "Full Stack",
+    group: "Full stack",
     description:
       "A web application that answers questions about Sri Lankan law through a chat powered by the Gemini API. Users can also read the Constitution and Acts of Parliament in the app, admins upload and manage those documents, and a subscription raises the hourly question limit.",
     tech: ["MongoDB", "Express", "React", "Node.js", "Gemini API"],
@@ -174,6 +189,7 @@ export const projects = [
   {
     title: "Alagist – Beauty & Wellness Booking Platform",
     category: "Company project · Zucus.in",
+    group: "Full stack",
     description:
       "A booking platform for beauty and wellness services in India, where customers find and book salons, spas, studios, freelance artists and salon-at-home services near them. This is a company project, not my own product: I worked on it as an employee of Zucus.in, as part of the team, building React components with React Query for server state, writing backend logic in Node.js with Prisma, and running database migrations.",
     tech: ["React", "React Query", "Node.js", "Prisma", "Docker"],
@@ -184,6 +200,7 @@ export const projects = [
   {
     title: "Movie Ticket Booking System",
     category: "Web",
+    group: "Web & APIs",
     description:
       "A movie ticket booking system with a Java Servlets backend, a JavaScript and CSS frontend, a SQL database and online payments through the PayHere API.",
     tech: ["Java Servlets", "JavaScript", "CSS", "SQL", "PayHere API"],
@@ -194,6 +211,7 @@ export const projects = [
   {
     title: "Garbage Spotting & Collecting System",
     category: "Web",
+    group: "Web & APIs",
     description:
       "A community mapping platform that uses the Google Maps API to coordinate city cleanup operations and plan dispatch routes for collection teams.",
     tech: ["Google Maps API", "PHP", "SQL"],
