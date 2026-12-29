@@ -78,7 +78,48 @@ export const projects = [
     chart: "/charts/snakes-ladders-party.svg",
     // TODO: add the Google Play link here (or as a second link) once the app is published
   },
-  // Newest project first: full stack .NET app (API + Blazor client), Nov 2026
+  // Four projects added 29 Dec 2026: Store App, ClinicSupport, ACalculator, Serendib Trails
+  {
+    title: "Store App – Offline Shop & Billing Software",
+    category: "Desktop · In development",
+    description:
+      "Shop software for Windows that works without internet: barcode billing, stock, offers, refunds, suppliers, end-of-day cash counts and reports. The owner decides what each clerk may do, and every action goes into a log nobody can edit. Shop data is encrypted, with automatic encrypted backups. Designed for old PCs with 4 GB of memory and shops with 20,000 items, fully usable from the keyboard, in English, Sinhala and Tamil, with 390+ automated tests. An Android version is planned. Built with AI assistance (Claude Code). Source code is private.",
+    tech: ["Flutter", "Dart", "SQLite", "Windows", "Encryption", "ESC/POS printing"],
+    code: "",
+    demo: "",
+    chart: "/charts/store-app.svg",
+  },
+  {
+    title: "ClinicSupport – Clinic Queue Booking Platform",
+    category: "Full Stack · Multi-clinic",
+    description:
+      "Queue-number booking for doctors' dispensaries. Each clinic gets its own booking page, a live waiting-room TV display and a staff dashboard, all served by one codebase and one database. Patients request a number and follow the queue from their phone. Row Level Security keeps every clinic's data apart, doctors use two-step login, and patient details are wiped after 30 days. Includes translations in 10 languages, database tests that try to break the security rules, and nightly encrypted backups. Built with AI assistance (Claude Code). Source code is private.",
+    tech: ["React", "Vite", "Supabase", "PostgreSQL", "Row Level Security", "Edge Functions", "Zod", "Leaflet", "Cloudflare", "GitHub Actions"],
+    code: "",
+    demo: "",
+    chart: "/charts/clinic-support.svg",
+  },
+  {
+    title: "ACalculator – Offline Scientific Calculator",
+    category: "Mobile & Web · Open source",
+    description:
+      "A free scientific calculator for students, with no ads, accounts, tracking or internet permission. It has a simple and an advanced mode, exact decimals, fractions, statistics, nCr and nPr, an equation solver for up to three unknowns, and a searchable history. The Android app runs on Android 7 and newer, and a web version covers iPhone, iPad and computers. Both are tested against the same calculations. In English, Sinhala and Tamil. Built with AI assistance (Claude Code).",
+    tech: ["Kotlin", "Jetpack Compose", "Material 3", "SQLite", "JavaScript", "PWA", "JUnit", "GitHub Actions"],
+    code: "https://github.com/alaricXshiran/offline-calculator",
+    demo: "https://alaricxshiran.github.io/offline-calculator/app/",
+    chart: "/charts/acalculator.svg",
+  },
+  {
+    title: "Serendib Trails – Sri Lanka Tours Website",
+    category: "Web · Demo site",
+    description:
+      "A fast static website for a tour company, built as a demo with a made-up brand and sample reviews. Visitors browse tours with prices, routes and day-by-day plans in English or German, switch between four currencies, and use a trip planner that writes a ready-to-send WhatsApp message. One settings file changes the brand, colours, contact details and currency rates, so it can be fitted to a real client quickly. Built with AI assistance (Claude Code).",
+    tech: ["Astro", "TypeScript", "CSS", "GitHub Actions", "GitHub Pages"],
+    code: "https://github.com/alaricXshiran/tourism-site",
+    demo: "https://alaricxshiran.github.io/tourism-site/",
+    chart: "/charts/serendib-trails.svg",
+  },
+  // Full stack .NET app (API + Blazor client), Nov 2026
   {
     title: "Pschool – School Parent & Student Manager",
     category: "Full Stack · .NET",
@@ -166,11 +207,11 @@ export const skills = [
   {
     group: "Software Development",
     // Blazor and EF Core added after building Pschool
-    items: ["C#", "ASP.NET Core Web API", "Blazor WebAssembly", "Entity Framework Core", "Java", "JavaScript", "Python", "PHP", "TypeScript", "React.js", "React Native (Expo)", "Node.js", "Express.js", "Socket.IO", "Zod", "HTML/CSS", "REST APIs", "i18n (localization)"],
+    items: ["C#", "ASP.NET Core Web API", "Blazor WebAssembly", "Entity Framework Core", "Java", "JavaScript", "Python", "PHP", "TypeScript", "Kotlin", "Dart", "React.js", "React Native (Expo)", "Flutter", "Jetpack Compose", "Astro", "Node.js", "Express.js", "Socket.IO", "Zod", "HTML/CSS", "REST APIs", "i18n (localization)"],
   },
   {
     group: "Databases",
-    items: ["SQL", "PostgreSQL", "MongoDB", "Firebase (Auth, Firestore)", "Firestore security rules", "Prisma ORM", "Database design", "Schema migrations"],
+    items: ["SQL", "PostgreSQL", "SQLite", "MongoDB", "Supabase", "Firebase (Auth, Firestore)", "Firestore security rules", "Prisma ORM", "Database design", "Schema migrations"],
   },
   {
     group: "Embedded & IoT",
