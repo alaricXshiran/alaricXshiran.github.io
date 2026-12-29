@@ -727,7 +727,7 @@ ul {
   display: grid;
   grid-template-columns: minmax(280px, 1fr) 1.5fr;
   gap: 40px;
-  height: 580px; /* fixed, so switching projects never shifts the page */
+  height: 675px; /* fixed, so switching projects never shifts the page */
 }
 .wheel-wrap {
   display: flex;

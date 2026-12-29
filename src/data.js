@@ -53,26 +53,29 @@ export const experience = [
 ];
 
 // To add a link to a project, fill in `code` (GitHub repo) and/or `demo` (live site).
+// `chart` is the "How it works" picture, saved in public/charts.
 export const projects = [
   // Flagship project: B2B pharma ordering platform, in active development (pilot next). Code is private.
   {
     title: "CustomShopSystem – B2B Pharmaceutical Ordering Platform",
     category: "Full Stack · In development",
     description:
-      "An ordering and distribution platform for a Sri Lankan pharmaceutical distributor: an Android app for pharmacies and field agents, a React admin panel, and one Node.js/TypeScript/PostgreSQL backend. Features batch-level expiry tracking with FEFO stock, QR proof of delivery, credit ledgers, returns, profit reports and PDF invoices shared to WhatsApp. Business rules are enforced in the database, with row locking, idempotent orders and payments, and 490+ automated tests. Source code is private; demo available on request.",
+      "An ordering and distribution platform for a Sri Lankan pharmaceutical distributor: an Android app for pharmacies and field agents, a React admin panel, and one Node.js/TypeScript/PostgreSQL backend. Features batch-level expiry tracking with FEFO stock, QR proof of delivery, credit ledgers, returns, profit reports and PDF invoices shared to WhatsApp. Business rules are enforced in the database, with row locking, idempotent orders and payments, and 490+ automated tests. Built with AI assistance (Claude Code). Source code is private; demo available on request.",
     tech: ["TypeScript", "Node.js", "Express", "PostgreSQL", "React", "Mantine", "React Native", "Expo", "Docker", "Vitest", "Jest"],
     code: "",
     demo: "",
+    chart: "/charts/custom-shop-system.svg",
   },
   // Snakes & Ladders Party: online multiplayer game, Dec 2026. Code is private.
   {
     title: "Snakes & Ladders Party – Multiplayer Game",
     category: "Mobile & Web · Multiplayer",
     description:
-      "A real-time multiplayer game for Android and the browser from one React Native and Expo codebase. A Node.js and Socket.IO server runs every online game and rolls crypto-secure dice, so players can't cheat. Includes Google or guest sign-in with Firebase, friends and link invites, random matches of 2 to 5 and private rooms of up to 10, quick chat, a leaderboard, push notifications, English, Sinhala and Tamil, and 530+ Jest tests. Built with Claude Code; source code is private.",
-    tech: ["React Native", "Expo", "Node.js", "Socket.IO", "Firebase Auth", "Firestore", "Zod", "Sentry", "Render", "Jest", "Claude Code"],
+      "A real-time multiplayer game for Android and the browser from one React Native and Expo codebase. A game server written in Rust, and first built in Node.js, runs every online game over Socket.IO and rolls crypto-secure dice, so players can't cheat. Includes Google or guest sign-in with Firebase, friends and link invites, random matches of 2 to 5 and private rooms of up to 10, quick chat, a leaderboard, push notifications, English, Sinhala and Tamil, and 530+ Jest tests. Built with Claude Code; source code is private.",
+    tech: ["React Native", "Expo", "Rust", "Node.js", "Socket.IO", "Firebase Auth", "Firestore", "Zod", "Sentry", "Render", "Jest", "Claude Code"],
     code: "",
     demo: "https://snakes-ladders-web.onrender.com/",
+    chart: "/charts/snakes-ladders-party.svg",
     // TODO: add the Google Play link here (or as a second link) once the app is published
   },
   // Newest project first: full stack .NET app (API + Blazor client), Nov 2026
@@ -80,19 +83,21 @@ export const projects = [
     title: "Pschool – School Parent & Student Manager",
     category: "Full Stack · .NET",
     description:
-      "A parent and student management app for schools, split into an ASP.NET Core Web API and a Blazor WebAssembly frontend. Staff can search, add, edit and delete parents and students with paging, filtering by parent and shared validation rules in both the forms and the API. Runs with one docker compose command, including PostgreSQL and sample data.",
+      "A parent and student management app for schools, split into an ASP.NET Core Web API and a Blazor WebAssembly frontend. Staff can search, add, edit and delete parents and students with paging, filtering by parent and shared validation rules in both the forms and the API. Runs with one docker compose command, including PostgreSQL and sample data. Built with AI assistance (Claude Code).",
     tech: ["C#", ".NET 10", "ASP.NET Core", "Blazor WebAssembly", "EF Core", "PostgreSQL", "Docker"],
     code: "https://github.com/alaricXshiran/Pschool",
     demo: "",
+    chart: "/charts/pschool.svg",
   },
   {
     title: "BankApi – Banking REST API",
     category: "Backend",
     description:
-      "A RESTful Web API for managing bank accounts with full CRUD operations on a LiteDB database. Uses DTOs to keep the API layer separate from the data model, with input validation, pagination, Swagger documentation and a Docker container.",
-    tech: ["C#", "ASP.NET Core", "LiteDB", "Swagger", "Docker"],
+      "A REST API for bank staff to open and manage accounts, make deposits and withdrawals, and view transaction history. Built on ASP.NET Core with Entity Framework Core and SQLite, with JWT login, rate limiting, input validation, search and pagination, Swagger documentation, xUnit tests and a Docker container.",
+    tech: ["C#", "ASP.NET Core", "EF Core", "SQLite", "JWT", "xUnit", "Swagger", "Docker"],
     code: "https://github.com/alaricXshiran/BankApi",
     demo: "",
+    chart: "/charts/bank-api.svg",
   },
   {
     title: "ESP32 GPS & Compass Handheld Navigator",
@@ -102,6 +107,7 @@ export const projects = [
     tech: ["ESP32", "Arduino", "GPS", "QMC5883P", "I²C", "OLED", "Wi-Fi"],
     code: "https://github.com/alaricXshiran/ESP32-GPS-Navigator",
     demo: "",
+    chart: "/charts/esp32-gps-navigator.svg",
   },
   {
     title: "StitchMonitor IoT System",
@@ -111,25 +117,28 @@ export const projects = [
     tech: ["ESP32", "Arduino", "IR sensor", "DHT11", "PHP", "MySQL"],
     code: "https://github.com/alaricXshiran/StitchMonitor",
     demo: "",
+    chart: "/charts/stitchmonitor.svg",
   },
   {
     title: "LegalAI",
     category: "Full Stack",
     description:
-      "A web application that answers questions about the Sri Lankan legal landscape. Legal documents can be uploaded for the Gemini AI API to draw on, with access managed through a subscription system.",
+      "A web application that answers questions about Sri Lankan law through a chat powered by the Gemini API. Users can also read the Constitution and Acts of Parliament in the app, admins upload and manage those documents, and a subscription raises the hourly question limit.",
     tech: ["MongoDB", "Express", "React", "Node.js", "Gemini API"],
     code: "",
     demo: "",
+    chart: "/charts/legal-ai.svg",
   },
   // Alagist – formerly listed as "Confidential Client Project"; made public Nov 2026
   {
     title: "Alagist – Beauty & Wellness Booking Platform",
-    category: "Full Stack · Zucus.in",
+    category: "Company project · Zucus.in",
     description:
-      "A booking platform for beauty and wellness services in India, where customers find and book salons, spas, studios, freelance artists and salon-at-home services near them. I worked on it as a software engineer at Zucus.in as part of the team, building React components with React Query for server state, writing backend logic in Node.js with Prisma, and running database migrations.",
+      "A booking platform for beauty and wellness services in India, where customers find and book salons, spas, studios, freelance artists and salon-at-home services near them. This is a company project, not my own product: I worked on it as an employee of Zucus.in, as part of the team, building React components with React Query for server state, writing backend logic in Node.js with Prisma, and running database migrations.",
     tech: ["React", "React Query", "Node.js", "Prisma", "Docker"],
     code: "",
     demo: "", // no public link to the live site, at Alaric's request
+    chart: "/charts/alagist.svg",
   },
   {
     title: "Movie Ticket Booking System",
@@ -139,6 +148,7 @@ export const projects = [
     tech: ["Java Servlets", "JavaScript", "CSS", "SQL", "PayHere API"],
     code: "",
     demo: "",
+    chart: "/charts/movie-ticket-booking.svg",
   },
   {
     title: "Garbage Spotting & Collecting System",
@@ -148,6 +158,7 @@ export const projects = [
     tech: ["Google Maps API", "PHP", "SQL"],
     code: "",
     demo: "",
+    chart: "/charts/garbage-spotting.svg",
   },
 ];
 
@@ -159,7 +170,7 @@ export const skills = [
   },
   {
     group: "Databases",
-    items: ["SQL", "PostgreSQL", "LiteDB", "MongoDB", "Firebase (Auth, Firestore)", "Firestore security rules", "Prisma ORM", "Database design", "Schema migrations"],
+    items: ["SQL", "PostgreSQL", "MongoDB", "Firebase (Auth, Firestore)", "Firestore security rules", "Prisma ORM", "Database design", "Schema migrations"],
   },
   {
     group: "Embedded & IoT",

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Github, BoxArrowUpRight, ChevronUp, ChevronDown } from "react-bootstrap-icons";
+import { Github, BoxArrowUpRight, Diagram3, ChevronUp, ChevronDown } from "react-bootstrap-icons";
 import colorSharp from "../assets/img/color-sharp.webp";
 import { projects, profile } from "../data";
 import { SectionLabel } from "./SectionLabel";
@@ -206,8 +206,13 @@ export const Projects = () => {
                 </span>
               ))}
             </div>
-            {(project.code || project.demo) && (
+            {(project.chart || project.code || project.demo) && (
               <div className="project-links">
+                {project.chart && (
+                  <a href={project.chart} target="_blank" rel="noreferrer">
+                    <Diagram3 /> How it works
+                  </a>
+                )}
                 {project.code && (
                   <a href={project.code} target="_blank" rel="noreferrer">
                     <Github /> Code
