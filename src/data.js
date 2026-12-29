@@ -90,9 +90,9 @@ export const projects = [
     category: "Desktop · In development",
     group: "Apps & games",
     description:
-      "Shop software for Windows that works without internet: barcode billing, stock, offers, refunds, suppliers, end-of-day cash counts and reports. The owner decides what each clerk may do, and every action goes into a log nobody can edit. Shop data is encrypted, with automatic encrypted backups. Designed for old PCs with 4 GB of memory and shops with 20,000 items, fully usable from the keyboard, in English, Sinhala and Tamil, with 390+ automated tests. An Android version is planned. Built with AI assistance (Claude Code).",
+      "Shop software for Windows that works without internet: barcode billing, stock, offers, refunds, suppliers, end-of-day cash counts and reports. The owner decides what each clerk may do, and every action goes into a log nobody can edit. Shop data is encrypted, with automatic encrypted backups. Designed for old PCs with 4 GB of memory and shops with 20,000 items, fully usable from the keyboard, in English, Sinhala and Tamil, with 390+ automated tests. An Android version is planned. Built with AI assistance (Claude Code). Source code is private.",
     tech: ["Flutter", "Dart", "SQLite", "Windows", "Encryption", "ESC/POS printing"],
-    code: "https://github.com/alaricXshiran/store-app",
+    code: "",
     demo: "",
     chart: "/charts/store-app.svg",
   },
