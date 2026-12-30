@@ -72,7 +72,6 @@ export const projects = [
     code: "",
     demo: "",
     chart: "/charts/custom-shop-system.svg",
-    screen: { src: "/screens/custom-shop-system.webp", kind: "wide", back: "#2f5d1e" },
   },
   // Snakes & Ladders Party: online multiplayer game, Dec 2026. Code is private.
   {
