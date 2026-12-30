@@ -22,6 +22,7 @@ export const Projects = () => {
   const project = ordered[active];
   const [name, subtitle] = splitTitle(project.title);
   const chart = charts[chartKey(project.chart)];
+  const { screen } = project;
 
   const show = (i) => {
     setActive((i + count) % count);
@@ -45,7 +46,7 @@ export const Projects = () => {
         number="03"
         label="Work"
         title="Projects"
-        lead="Pick a project to see what it does and how it works inside."
+        lead="Pick a project to see its main screen, what it does and how it works inside."
       />
 
       <nav className="work-index" ref={listRef} aria-label="Projects">
@@ -73,7 +74,7 @@ export const Projects = () => {
         ))}
       </nav>
 
-      <div className="work-stage" ref={stageRef}>
+      <div className={`work-stage ${screen ? "has-screen" : ""}`} ref={stageRef}>
         {/* The key restarts the entry animation for each project */}
         <article className="work-info" key={project.title}>
           <h3>{name}</h3>
@@ -103,24 +104,36 @@ export const Projects = () => {
           )}
         </article>
 
-        <div>
-          {chart && (
-            <div className="bp">
-              <Blueprint key={project.title} chart={chart} image={project.chart} />
-            </div>
-          )}
-          <div className="work-steps">
-            <button type="button" className="work-step" onClick={() => show(active - 1)} aria-label="Previous project">
-              <ArrowLeft />
-            </button>
-            <button type="button" className="work-step" onClick={() => show(active + 1)} aria-label="Next project">
-              <ArrowRight />
-            </button>
-            <span className="work-count" aria-live="polite">
-              <span className="visually-hidden">{name}, </span>
-              {active + 1} of {count}
-            </span>
+        {screen && (
+          <a
+            className={`work-screen is-${screen.kind}`}
+            style={{ "--back": screen.back }}
+            href={screen.src}
+            target="_blank"
+            rel="noreferrer"
+            key={screen.src}
+          >
+            <img src={screen.src} alt={`Main screen of ${name}`} decoding="async" />
+          </a>
+        )}
+
+        {chart && (
+          <div className="bp">
+            <Blueprint key={project.title} chart={chart} image={project.chart} />
           </div>
+        )}
+
+        <div className="work-steps">
+          <button type="button" className="work-step" onClick={() => show(active - 1)} aria-label="Previous project">
+            <ArrowLeft />
+          </button>
+          <button type="button" className="work-step" onClick={() => show(active + 1)} aria-label="Next project">
+            <ArrowRight />
+          </button>
+          <span className="work-count" aria-live="polite">
+            <span className="visually-hidden">{name}, </span>
+            {active + 1} of {count}
+          </span>
         </div>
       </div>
 

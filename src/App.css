@@ -819,11 +819,53 @@ ul {
   font-size: 13px;
   padding: 4px 10px;
 }
+/* With a screenshot: text beside the screen, and the diagram across the full width below */
+.work-stage > .bp,
+.work-stage > .work-steps {
+  grid-column: 2;
+}
+.work-stage:not(.has-screen) > .work-info {
+  grid-row: 1 / span 2;
+}
+.has-screen > .bp,
+.has-screen > .work-steps {
+  grid-column: 1 / -1;
+}
+.has-screen > .work-info {
+  position: static;
+}
+.work-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(420px, 46vw, 620px);
+  padding: clamp(20px, 3vw, 44px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--back) 72%, white), var(--back) 70%);
+  animation: unroll 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-screen img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+}
+.work-screen.is-phone img {
+  border-radius: 24px;
+  border: 5px solid #101014;
+}
+.work-screen:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 .work-steps {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 24px;
 }
 .work-step {
   width: 44px;
@@ -1027,8 +1069,18 @@ ul {
   .work-stage {
     grid-template-columns: minmax(0, 1fr);
   }
+  .work-stage > .bp,
+  .work-stage > .work-steps {
+    grid-column: 1;
+  }
+  .work-stage:not(.has-screen) > .work-info {
+    grid-row: auto;
+  }
   .work-info {
     position: static;
+  }
+  .work-screen.is-wide {
+    height: auto;
   }
   .work-text {
     max-width: 70ch;

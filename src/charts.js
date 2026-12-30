@@ -418,7 +418,7 @@ export const charts = {
         title: "What visitors can do",
         row: [
           { tone: "blue", name: "Browse tours", lines: ["Prices, routes and day-by-day plans"] },
-          { tone: "teal", name: "Make it theirs", lines: ["English or German", "Four currencies, dark mode"] },
+          { tone: "teal", name: "Make it theirs", lines: ["11 languages, dark mode", "Prices in their own currency"] },
           { tone: "purple", name: "Plan a trip", lines: ["Dates, people, interests and pick-up place"] },
         ],
         oneWay: true,
@@ -437,7 +437,70 @@ export const charts = {
         row: [
           { tone: "gray", name: "Ready-made pages", lines: ["Built in advance, so there is no server or database to run"] },
           { tone: "amber", name: "Easy to rebrand", lines: ["One settings file holds the name, colours and contact details"] },
-          { tone: "coral", name: "Easy to add tours", lines: ["Each tour is one file, with its text in both languages"] },
+          { tone: "coral", name: "Easy to add tours", lines: ["Each tour is one file, with its words in each language"] },
+        ]
+      }
+    ]
+  },
+  "meter-lk": {
+    summary: "Photograph the electricity meter and see what the bill may be",
+    sections: [
+      {
+        title: "What happens to a photo",
+        steps: [
+          { tone: "blue", name: "Take a photo", lines: ["Of the meter, or type the number"] },
+          { tone: "purple", name: "Check it", lines: ["The phone reads the number and you confirm it"] },
+          { tone: "amber", name: "Work it out", lines: ["Units used, priced block by block"] },
+          { tone: "green", name: "See the bill", lines: ["An estimate, with every step shown"] },
+        ],
+        note: "It is an estimate only. The official bill can be different."
+      },
+      {
+        title: "How the rates stay up to date",
+        steps: [
+          { tone: "gray", name: "Daily check", lines: ["A small service looks at the regulator's rates"] },
+          { tone: "teal", name: "Published", lines: ["As one small file online"] },
+          { tone: "blue", name: "Downloaded", lines: ["The app keeps the last good copy for offline use"] },
+        ]
+      },
+      {
+        title: "What else it does",
+        row: [
+          { tone: "teal", name: "Daily readings", lines: ["Bill so far", "Estimate for 30 days"] },
+          { tone: "coral", name: "History", lines: ["Bills by month", "Paid or not paid"] },
+          { tone: "purple", name: "Private", lines: ["No account needed", "Backup to Google Drive is optional"] },
+        ]
+      }
+    ]
+  },
+  micaroki: {
+    summary: "The phone becomes a mic for the speaker that is playing the song",
+    sections: [
+      {
+        title: "What plays at the same time",
+        row: [
+          { tone: "coral", name: "The song", lines: ["YouTube or another app", "Lyrics stay on screen"] },
+          { tone: "blue", name: "Your voice", lines: ["The phone's own mic", "Floating controls on top"] },
+        ],
+        oneWay: true,
+        hub: { tone: "gray", name: "One speaker", lines: ["Bluetooth or wired, playing both together"] }
+      },
+      {
+        title: "What happens to your voice",
+        steps: [
+          { tone: "blue", name: "Picked up", lines: ["By the phone's mic"] },
+          { tone: "purple", name: "Cleaned", lines: ["Quiet sounds are cut and the music is reduced"] },
+          { tone: "amber", name: "Shaped", lines: ["Volume and echo, kept below a safe peak"] },
+          { tone: "green", name: "Played", lines: ["Out of the speaker"] },
+        ],
+        note: "Bluetooth adds some delay, so the app can measure it for your speaker."
+      },
+      {
+        title: "Good to know",
+        row: [
+          { tone: "teal", name: "Private", lines: ["Never records", "No internet permission"] },
+          { tone: "amber", name: "Safe start", lines: ["The mic stays off until a speaker is connected"] },
+          { tone: "gray", name: "Small", lines: ["About 1 MB", "Android 10 and newer"] },
         ]
       }
     ]

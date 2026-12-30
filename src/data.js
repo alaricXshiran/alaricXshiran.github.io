@@ -55,6 +55,8 @@ export const experience = [
 // To add a link to a project, fill in `code` (GitHub repo) and/or `demo` (live site).
 // `chart` is the "How it works" picture, saved in public/charts.
 // The page draws the same diagram from src/charts.js, using the picture's file name as the key.
+// `screen` is the main screen of the app, saved in public/screens. `kind` is "phone" or "wide",
+// and `back` is the colour behind it. Leave `screen` out if there is no picture.
 // `group` decides which column of the project list it appears in (see projectGroups).
 export const projectGroups = ["Full stack", "Apps & games", "Web & APIs", "Devices"];
 
@@ -70,6 +72,7 @@ export const projects = [
     code: "",
     demo: "",
     chart: "/charts/custom-shop-system.svg",
+    screen: { src: "/screens/custom-shop-system.webp", kind: "wide", back: "#2f5d1e" },
   },
   // Snakes & Ladders Party: online multiplayer game, Dec 2026. Code is private.
   {
@@ -82,6 +85,7 @@ export const projects = [
     code: "",
     demo: "https://snakes-ladders-web.onrender.com/",
     chart: "/charts/snakes-ladders-party.svg",
+    screen: { src: "/screens/snakes-ladders-party.webp", kind: "phone", back: "#1f6b34" },
     // TODO: add the Google Play link here (or as a second link) once the app is published
   },
   // Four projects added 29 Dec 2026: Store App, ClinicSupport, ACalculator, Serendib Trails
@@ -90,15 +94,16 @@ export const projects = [
     category: "Desktop · In development",
     group: "Apps & games",
     description:
-      "Shop software for Windows that works without internet: barcode billing, stock, offers, refunds, suppliers, end-of-day cash counts and reports. The owner decides what each clerk may do, and every action goes into a log nobody can edit. Shop data is encrypted, with automatic encrypted backups. Designed for old PCs with 4 GB of memory and shops with 20,000 items, fully usable from the keyboard, in English, Sinhala and Tamil, with 390+ automated tests. An Android version is planned. Built with AI assistance (Claude Code). Source code is private.",
+      "Shop software for Windows that works without internet: barcode billing, stock, offers, refunds, suppliers, end-of-day cash counts and reports. The owner decides what each clerk may do, and every action goes into a log nobody can edit. Shop data is encrypted, with automatic encrypted backups. Designed for old PCs with 4 GB of memory and shops with 20,000 items, fully usable from the keyboard, in English, Sinhala and Tamil, with 390+ automated tests. An Android version is being made from the same code. Built with AI assistance (Claude Code). Source code is private.",
     tech: ["Flutter", "Dart", "SQLite", "Windows", "Encryption", "ESC/POS printing"],
     code: "",
     demo: "",
     chart: "/charts/store-app.svg",
+    screen: { src: "/screens/store-app.webp", kind: "wide", back: "#14389c" },
   },
   {
     title: "ClinicSupport – Clinic Queue Booking Platform",
-    category: "Full Stack · Multi-clinic",
+    category: "Full Stack · In development",
     group: "Full stack",
     description:
       "Queue-number booking for doctors' dispensaries. Each clinic gets its own booking page, a live waiting-room TV display and a staff dashboard, all served by one codebase and one database. Patients request a number and follow the queue from their phone. Row Level Security keeps every clinic's data apart, doctors use two-step login, and patient details are wiped after 30 days. Includes translations in 10 languages, database tests that try to break the security rules, and nightly encrypted backups. Built with AI assistance (Claude Code). Source code is private.",
@@ -106,6 +111,7 @@ export const projects = [
     code: "",
     demo: "",
     chart: "/charts/clinic-support.svg",
+    screen: { src: "/screens/clinic-support.webp", kind: "phone", back: "#0f5f58" },
   },
   {
     title: "ACalculator – Offline Scientific Calculator",
@@ -117,17 +123,44 @@ export const projects = [
     code: "https://github.com/alaricXshiran/offline-calculator",
     demo: "https://alaricxshiran.github.io/offline-calculator/app/",
     chart: "/charts/acalculator.svg",
+    screen: { src: "/screens/acalculator.webp", kind: "phone", back: "#1f4e79" },
   },
   {
     title: "Serendib Trails – Sri Lanka Tours Website",
     category: "Web · Demo site",
     group: "Web & APIs",
     description:
-      "A fast static website for a tour company, built as a demo with a made-up brand and sample reviews. Visitors browse tours with prices, routes and day-by-day plans in English or German, switch between four currencies, and use a trip planner that writes a ready-to-send WhatsApp message. One settings file changes the brand, colours, contact details and currency rates, so it can be fitted to a real client quickly. Built with AI assistance (Claude Code).",
+      "A fast static website for a tour company, built as a demo with a made-up brand and sample reviews. Visitors browse tours with prices, routes and day-by-day plans in 11 languages, read place guides and travel tips, see prices in their own currency at the day's rate, and use a trip planner that writes a ready-to-send WhatsApp message. One settings file changes the brand, colours and contact details, so it can be fitted to a real client quickly. Built with AI assistance (Claude Code).",
     tech: ["Astro", "TypeScript", "CSS", "GitHub Actions", "GitHub Pages"],
     code: "https://github.com/alaricXshiran/tourism-site",
     demo: "https://alaricxshiran.github.io/tourism-site/",
     chart: "/charts/serendib-trails.svg",
+    screen: { src: "/screens/serendib-trails.webp", kind: "wide", back: "#0f4a36" },
+  },
+  // Two apps added 31 Dec 2026: Meter LK, Micaroki. Neither is on Google Play yet. Meter LK's code is private.
+  {
+    title: "Meter LK – Electricity Bill Estimator",
+    category: "Android · Test version",
+    group: "Apps & games",
+    description:
+      "An Android app for homes in Sri Lanka: photograph the electricity meter and get an estimate of the bill. The numbers are read from the photo on the phone, and the app shows how the amount was worked out, block by block. Daily readings show the bill so far and what the month may cost. A small service checks the regulator's rates once a day and the app downloads them, with built-in rates for when there is no internet. In English, Sinhala and Tamil. Built with AI assistance (Claude Code). Not on Google Play yet; source code is private.",
+    tech: ["Kotlin", "Jetpack Compose", "Material 3", "ML Kit", "WorkManager", "Google Drive backup", "Python", "Cloudflare Pages"],
+    code: "",
+    demo: "",
+    chart: "/charts/meter-lk.svg",
+    screen: { src: "/screens/meter-lk.webp", kind: "phone", back: "#8a4b12" },
+  },
+  {
+    title: "Micaroki – Karaoke Mic for Your Speaker",
+    category: "Android · Version 1.0",
+    group: "Apps & games",
+    description:
+      "Turns an Android phone into a live karaoke mic. Your voice plays through the same Bluetooth or wired speaker as the song, while small floating controls stay on top of YouTube so you can keep reading the lyrics. The audio engine is written in C++, with a voice filter that reduces the music the mic picks up, plus echo and a test that measures the speaker's delay. It works offline, never records, and has no ads or accounts. Built with AI assistance (Claude Code). Not on Google Play yet.",
+    tech: ["Java", "C++", "Android NDK", "AAudio", "RNNoise", "CMake"],
+    code: "https://github.com/alaricXshiran/karaoke-night",
+    demo: "",
+    chart: "/charts/micaroki.svg",
+    screen: { src: "/screens/micaroki.webp", kind: "phone", back: "#4b2a86" },
   },
   // Full stack .NET app (API + Blazor client), Nov 2026
   {
@@ -140,6 +173,7 @@ export const projects = [
     code: "https://github.com/alaricXshiran/Pschool",
     demo: "",
     chart: "/charts/pschool.svg",
+    screen: { src: "/screens/pschool.webp", kind: "wide", back: "#22304f" },
   },
   {
     title: "BankApi – Banking REST API",
@@ -151,6 +185,7 @@ export const projects = [
     code: "https://github.com/alaricXshiran/BankApi",
     demo: "",
     chart: "/charts/bank-api.svg",
+    screen: { src: "/screens/bank-api.webp", kind: "wide", back: "#26452f" },
   },
   {
     title: "ESP32 GPS & Compass Handheld Navigator",
